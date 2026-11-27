@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerX – Experience Your Career</title>
+  <!-- Google Fonts: Outfit (headings) + Poppins (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar: brand + theme switcher ===== -->
+  <header class="topbar">
+    <div class="brand"><i class="fa-solid fa-compass"></i> CareerX</div>
+    <div class="themes" id="themes" role="group" aria-label="Choose a theme"></div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <h1>Experience Your Career</h1>
+    <p>Explore Your Future Before You Choose It</p>
+  </section>
+
+  <main class="wrap">
+
+    <!-- ===== FORM VIEW ===== -->
+    <form id="formView" class="stack" novalidate>
+
+      <!-- 1. Personal information -->
+      <section class="card">
+        <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+
+        <div class="photo-row">
+          <div class="avatar" id="photoPreview"><i class="fa-solid fa-user"></i></div>
+          <div>
+            <label class="btn-soft" for="photo"><i class="fa-solid fa-camera"></i> Upload profile picture</label>
+            <input type="file" id="photo" accept="image/*" hidden>
+            <p class="hint">JPG or PNG. Shown on your profile summary.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <div class="input"><i class="fa-solid fa-id-card"></i><input id="fullName" name="fullName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required></div>
+            <small class="err" data-err="fullName"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <div class="input"><i class="fa-solid fa-envelope"></i><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required></div>
+            <small class="err" data-err="email"></small>
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile Number</label>
+            <div class="input"><i class="fa-solid fa-phone"></i><input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national" required></div>
+            <small class="err" data-err="mobile"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <div class="input"><i class="fa-solid fa-cake-candles"></i><input id="dob" name="dob" type="date" required></div>
+            <small class="err" data-err="dob"></small>
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <div class="input"><i class="fa-solid fa-venus-mars"></i>
+              <select id="gender" name="gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option>
+              </select>
+            </div>
+            <small class="err" data-err="gender"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Educational information -->
+      <section class="card">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Educational Information</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="college">College Name</label>
+            <div class="input"><i class="fa-solid fa-school"></i><input id="college" name="college" type="text" placeholder="Your college" required></div>
+            <small class="err" data-err="college"></small>
+          </div>
+          <div class="field">
+            <label for="university">University Name</label>
+            <div class="input"><i class="fa-solid fa-building-columns"></i><input id="university" name="university" type="text" placeholder="Your university" required></div>
+            <small class="err" data-err="university"></small>
+          </div>
+          <div class="field">
+            <label for="department">Department</label>
+            <div class="input"><i class="fa-solid fa-book-open"></i><input id="department" name="department" type="text" placeholder="e.g. Computer Science" required></div>
+            <small class="err" data-err="department"></small>
+          </div>
+          <div class="field">
+            <label for="year">Current Year of Study</label>
+            <div class="input"><i class="fa-solid fa-calendar-days"></i>
+              <select id="year" name="year" required>
+                <option value="">Select year</option>
+                <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option>
+              </select>
+            </div>
+            <small class="err" data-err="year"></small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Communication skills -->
+      <section class="card">
+        <h2><i class="fa-solid fa-comments"></i> Communication Skills</h2>
+        <p class="hint">Select all that apply.</p>
+        <div class="chips" id="commSkills">
+          <label class="chip"><input type="checkbox" name="comm" value="English Communication"><span><i class="fa-solid fa-language"></i> English Communication</span></label>
+          <label class="chip"><input type="checkbox" name="comm" value="Tamil Communication"><span><i class="fa-solid fa-message"></i> Tamil Communication</span></label>
+          <label class="chip"><input type="checkbox" name="comm" value="Presentation Skills"><span><i class="fa-solid fa-chalkboard-user"></i> Presentation Skills</span></label>
+          <label class="chip"><input type="checkbox" name="comm" value="Written Communication"><span><i class="fa-solid fa-pen-nib"></i> Written Communication</span></label>
+          <label class="chip"><input type="checkbox" name="comm" value="Group Discussion"><span><i class="fa-solid fa-users"></i> Group Discussion</span></label>
+        </div>
+      </section>
+
+      <!-- 4. Technical skills (only these five) -->
+      <section class="card">
+        <h2><i class="fa-solid fa-laptop-code"></i> Technical Skills</h2>
+        <p class="hint">Select all that apply.</p>
+        <div class="chips" id="techSkills">
+          <label class="chip"><input type="checkbox" name="tech" value="HTML"><span><i class="fa-brands fa-html5"></i> HTML</span></label>
+          <label class="chip"><input type="checkbox" name="tech" value="CSS"><span><i class="fa-brands fa-css3-alt"></i> CSS</span></label>
+          <label class="chip"><input type="checkbox" name="tech" value="Java"><span><i class="fa-brands fa-java"></i> Java</span></label>
+          <label class="chip"><input type="checkbox" name="tech" value="Python"><span><i class="fa-brands fa-python"></i> Python</span></label>
+          <label class="chip"><input type="checkbox" name="tech" value="C Programming"><span><i class="fa-solid fa-code"></i> C Programming</span></label>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="submit" class="cta">CREATE MY CAREER PROFILE <span class="arrow">→</span></button>
+        <button type="button" class="btn-soft" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear form</button>
+      </div>
+    </form>
+
+    <!-- ===== SUMMARY VIEW (shown after submit) ===== -->
+    <section id="summaryView" class="stack" hidden></section>
+  </main>
+
+  <!-- Success / error notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
